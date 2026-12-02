@@ -113,7 +113,7 @@ describe("UTILS", () => {
 
       lobby.addPlayer(1, "Host", true);
 
-      assertThrows(() => lobby.updateState(1), ValidationError);
+      assertThrows(() => lobby.start(1), ValidationError);
     });
 
     it(" => should start game when valid conditions are met", () => {
@@ -129,7 +129,7 @@ describe("UTILS", () => {
       lobby.addPlayer(2, "P2", false);
       lobby.addPlayer(3, "P3", false);
 
-      lobby.updateState(1);
+      lobby.start(1);
 
       assertEquals(lobby.getState(1).isStarted, true);
     });
@@ -147,7 +147,7 @@ describe("UTILS", () => {
       lobby.addPlayer(2, "P2", false);
       lobby.addPlayer(3, "P3", false);
 
-      assertThrows(() => lobby.updateState(2), ValidationError);
+      assertThrows(() => lobby.start(2), ValidationError);
     });
   });
 });

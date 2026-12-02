@@ -7,11 +7,11 @@ export const accusationSchema = z.object({
   room: z.enum(ROOMS),
 });
 
-export const createLobbySchema = z.object({
+export const createLobbyRequestSchema = z.object({
   name: z.string().nonempty(),
 });
 
-export const joinLobbySchema = z.object({
+export const joinLobbyRequestSchema = z.object({
   name: z.string().nonempty(),
   roomId: z.string().nonempty(),
 });

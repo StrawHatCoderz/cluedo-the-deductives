@@ -42,7 +42,7 @@ export class LobbyController {
   updateLobbyState(lobbyId, playerId) {
     const lobby = this.#lobbies[lobbyId];
     if (!lobby) throw new ValidationError(`${lobbyId} Invalid Lobby Id`);
-    return lobby.updateState(playerId);
+    return lobby.start(playerId);
   }
 
   getLobbyState(lobbyId, playerId) {
@@ -59,7 +59,7 @@ export class LobbyController {
     const lobby = this.#lobbies[lobbyId];
     if (!lobby) throw new ValidationError("Invalid lobby id");
     const totalPlayers = lobby.getState(playerId).players.length;
-    lobby.leaveLobby(playerId);
+    lobby.removePlayer(playerId);
 
     if (totalPlayers === 1) {
       delete this.#lobbies[lobbyId];

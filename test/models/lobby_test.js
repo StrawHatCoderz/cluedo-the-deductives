@@ -51,7 +51,7 @@ describe("LOBBY", () => {
       lobby.addPlayer(1, "username", true);
       lobby.addPlayer(2, "username", false);
       lobby.addPlayer(3, "username", false);
-      lobby.updateState(1);
+      lobby.start(1);
       assertThrows(
         () => lobby.addPlayer(4, "username", true),
         ValidationError,
@@ -109,7 +109,7 @@ describe("LOBBY", () => {
       lobby.addPlayer(3, "name", false);
       lobby.addPlayer(4, "name", false);
       lobby.addPlayer(5, "name", false);
-      lobby.updateState(1);
+      lobby.start(1);
       const state = lobby.getState(1);
 
       assertEquals(state.isStarted, true);
@@ -118,14 +118,14 @@ describe("LOBBY", () => {
     it(" => should not update state if invalid player count", () => {
       lobby.addPlayer(1, "username", true);
 
-      assertThrows(() => lobby.updateState(1), ValidationError);
+      assertThrows(() => lobby.start(1), ValidationError);
     });
 
     it(" => should not update state if requester is not host", () => {
       lobby.addPlayer(1, "username1", true);
       lobby.addPlayer(2, "username2", false);
 
-      assertThrows(() => lobby.updateState(2), ValidationError);
+      assertThrows(() => lobby.start(2), ValidationError);
     });
 
     it(" => should not update state if game already started", () => {
@@ -133,10 +133,10 @@ describe("LOBBY", () => {
       lobby.addPlayer(2, "p2", false);
       lobby.addPlayer(3, "p3", false);
 
-      lobby.updateState(1);
+      lobby.start(1);
 
       assertThrows(
-        () => lobby.updateState(1),
+        () => lobby.start(1),
         ValidationError,
         "Game has already started",
       );
@@ -148,7 +148,7 @@ describe("LOBBY", () => {
       lobby.addPlayer(1, "tony", true);
       lobby.addPlayer(2, "steve", false);
 
-      lobby.leaveLobby(2);
+      lobby.removePlayer(2);
 
       const state = lobby.getState(1);
 
@@ -160,7 +160,7 @@ describe("LOBBY", () => {
       lobby.addPlayer(1, "tony", true);
 
       assertThrows(
-        () => lobby.leaveLobby(999),
+        () => lobby.removePlayer(999),
         ValidationError,
         "Player is not present",
       );
@@ -170,7 +170,7 @@ describe("LOBBY", () => {
       lobby.addPlayer(1, "tony", true);
       lobby.addPlayer(2, "steve", false);
 
-      lobby.leaveLobby(1);
+      lobby.removePlayer(1);
 
       const state = lobby.getState(2);
 

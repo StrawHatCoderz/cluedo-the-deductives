@@ -108,9 +108,9 @@ describe("LOBBY", () => {
     });
   });
   describe("updateLobbyState", () => {
-    it(" => should call updateState on lobby with playerId", () => {
+    it(" => should call start on lobby with playerId", () => {
       const lobby = {
-        updateState: fn(() => "started"),
+        start: fn(() => "started"),
         addPlayer: fn(),
         getState: fn(() => ({ id: 1 })),
       };
@@ -122,13 +122,13 @@ describe("LOBBY", () => {
       const result = lobbyController.updateLobbyState(1, 1);
 
       assertEquals(result, "started");
-      expect(lobby.updateState).toHaveBeenCalledWith(1);
-      expect(lobby.updateState).toHaveBeenCalledTimes(1);
+      expect(lobby.start).toHaveBeenCalledWith(1);
+      expect(lobby.start).toHaveBeenCalledTimes(1);
     });
 
     it(" => should throw if lobby does not exist", () => {
       const lobby = {
-        updateState: fn(),
+        start: fn(),
         addPlayer: fn(),
         getState: fn(() => ({ id: 1 })),
       };
@@ -152,9 +152,9 @@ describe("LOBBY", () => {
     });
   });
   describe("leaveLobby", () => {
-    it(" => should call leaveLobby on the correct lobby with playerId", () => {
+    it(" => should call removePlayer on the correct lobby with playerId", () => {
       const lobby = {
-        leaveLobby: fn(() => "left"),
+        removePlayer: fn(() => "left"),
         addPlayer: fn(),
         getState: fn(() => ({ id: 1, players: [] })),
       };
@@ -165,13 +165,13 @@ describe("LOBBY", () => {
 
       lobbyController.leaveLobby(1, 1);
 
-      expect(lobby.leaveLobby).toHaveBeenCalledWith(1);
-      expect(lobby.leaveLobby).toHaveBeenCalledTimes(1);
+      expect(lobby.removePlayer).toHaveBeenCalledWith(1);
+      expect(lobby.removePlayer).toHaveBeenCalledTimes(1);
     });
 
-    it(" => should call leaveLobby on the correct lobby with playerId and delete lobby if lastplayer", () => {
+    it(" => should call removePlayer on the correct lobby with playerId and delete lobby if lastplayer", () => {
       const lobby = {
-        leaveLobby: fn(() => "left"),
+        removePlayer: fn(() => "left"),
         addPlayer: fn(),
         getState: fn(() => ({ id: 1, players: ["one"] })),
         isHost: fn(() => true),
@@ -183,12 +183,12 @@ describe("LOBBY", () => {
 
       lobbyController.leaveLobby(1, 1);
 
-      expect(lobby.leaveLobby).toHaveBeenCalledWith(1);
-      expect(lobby.leaveLobby).toHaveBeenCalledTimes(1);
+      expect(lobby.removePlayer).toHaveBeenCalledWith(1);
+      expect(lobby.removePlayer).toHaveBeenCalledTimes(1);
     });
     it(" => should throw error if lobby id is invalid", () => {
       const lobby = {
-        leaveLobby: fn(),
+        removePlayer: fn(),
         addPlayer: fn(),
         getState: fn(() => ({ id: 1 })),
       };

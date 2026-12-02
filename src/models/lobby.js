@@ -6,7 +6,7 @@ export class Lobby {
   #minPlayer;
   #pawns;
   #players;
-  #isStarted;
+  #hasGameStarted;
 
   constructor(id, maxPlayer, minPlayer, pawns) {
     this.#id = id;
@@ -14,7 +14,7 @@ export class Lobby {
     this.#minPlayer = minPlayer;
     this.#pawns = pawns;
     this.#players = [];
-    this.#isStarted = false;
+    this.#hasGameStarted = false;
   }
 
   #findPlayer(playerId) {
@@ -32,7 +32,7 @@ export class Lobby {
 
     return {
       id: this.#id,
-      isStarted: this.#isStarted,
+      isStarted: this.#hasGameStarted,
       players: this.#players,
     };
   }
@@ -46,12 +46,12 @@ export class Lobby {
       throw new ValidationError("MaxPlayer reached");
     }
 
-    if (this.#isStarted) throw new ValidationError("Game already started");
+    if (this.#hasGameStarted) throw new ValidationError("Game already started");
     const character = this.#pawns.pop();
     this.#players.push({ id, name, isHost, character });
   }
 
-  updateState(playerId) {
+  start(playerId) {
     const playerCount = this.#players.length;
     const belowMinPlayers = playerCount < this.#minPlayer;
     const aboveMaxPlayers = playerCount > this.#maxPlayer;
@@ -64,14 +64,14 @@ export class Lobby {
       throw new ValidationError("Invalid Player Count");
     }
 
-    if (this.#isStarted) {
+    if (this.#hasGameStarted) {
       throw new ValidationError(`Game has already started`);
     }
 
-    this.#isStarted = true;
+    this.#hasGameStarted = true;
   }
 
-  leaveLobby(playerId) {
+  removePlayer(playerId) {
     const playerIndex = this.#findPlayerIndex(playerId);
 
     if (playerIndex === -1) {
