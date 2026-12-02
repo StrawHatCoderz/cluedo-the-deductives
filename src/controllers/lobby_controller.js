@@ -50,7 +50,7 @@ export class LobbyController {
     if (!lobby) throw new ValidationError("Invalid lobby id");
     return {
       ...lobby.getState(playerId),
-      isHost: lobby.isHost(parseInt(playerId)),
+      isHost: lobby.isHost(playerId),
       currentPlayerId: playerId,
     };
   }

@@ -3,6 +3,7 @@ import {
   createLobbyRequestSchema,
   joinLobbyRequestSchema,
 } from "../validators/schema.js";
+import { parseId } from "../utils/parse_id.js";
 
 export const createLobby = async (c) => {
   const hostDetails = await c.get("body");
@@ -45,21 +46,21 @@ export const joinLobby = async (c) => {
 
 export const serveLobbyState = (c) => {
   const lobbyController = c.get("lobbyController");
-  const lobbyId = getCookie(c, "lobbyId");
-  const playerId = getCookie(c, "playerId");
+  const lobbyId = parseId(getCookie(c, "lobbyId"));
+  const playerId = parseId(getCookie(c, "playerId"));
 
   return c.json({
     success: true,
-    data: lobbyController.getLobbyState(parseInt(lobbyId), parseInt(playerId)),
-    currentPlayer: +playerId,
+    data: lobbyController.getLobbyState(lobbyId, playerId),
+    currentPlayer: playerId,
   });
 };
 
 export const leaveLobby = (c) => {
   const lobbyController = c.get("lobbyController");
-  const lobbyId = getCookie(c, "lobbyId");
-  const playerId = getCookie(c, "playerId");
-  lobbyController.leaveLobby(parseInt(lobbyId), parseInt(playerId));
+  const lobbyId = parseId(getCookie(c, "lobbyId"));
+  const playerId = parseId(getCookie(c, "playerId"));
+  lobbyController.leaveLobby(lobbyId, playerId);
 
   deleteCookie(c, "lobbyId");
   deleteCookie(c, "playerId");
